@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Intelligence & Self-Awareness - Class 10 Interactive Teaching Suite</title>
+    <meta name="description" content="Minimal black and white interactive teaching suite on Emotional Intelligence (EQ), 3 Stages of Emotion, and Strengths vs Weaknesses.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        mono: {
+                            50: '#ffffff',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                            950: '#000000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .mono-glass {
+            background: rgba(18, 18, 18, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mono-card {
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mono-card:hover {
+            border-color: #ffffff;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.18);
+        }
+
+        /* Tooltip style for floating vertical menu */
+        .has-tooltip {
+            position: relative;
+        }
+        .tooltip {
+            visibility: hidden;
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        }
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #525252;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <!-- ========================================================================= -->
+    <!-- FLOATING TOP-RIGHT TOPIC SWITCHER -->
+    <!-- ========================================================================= -->
+    <div class="fixed right-8 top-8 z-50 flex flex-wrap items-center gap-3">
+        <a href="index.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-brain"></i> Self-Management
+        </a>
+        <a href="stress_management.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-heart-pulse"></i> Stress Management
+        </a>
+        <a href="work_independently.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-user-gear"></i> Work Independently
+        </a>
+        <a href="emotional_intelligence.html" class="px-4 py-2.5 rounded-xl bg-white text-black font-extrabold text-xs transition shadow-xl border border-white flex items-center gap-2">
+            <i class="fa-solid fa-face-smile-beam"></i> EQ & Self-Awareness
+        </a>
+        <a href="interests_vs_abilities.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-compass text-xs"></i> Interests vs. Abilities
+        </a>
+        <a href="self_motivation.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-fire text-xs"></i> Self-Motivation
+        </a>
+        <a href="smart_goals.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-bullseye text-xs"></i> SMART Goals
+        </a>
+        <a href="time_management.html" class="px-4 py-2.5 rounded-xl mono-glass hover:bg-white hover:text-black text-white font-bold text-xs transition border border-neutral-700 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-clock text-xs"></i> Time Management
+        </a>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- FLOATING VERTICAL MENU ON LEFT SIDE -->
+    <!-- ========================================================================= -->
+    <aside class="fixed left-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4 p-3 rounded-2xl mono-glass border border-neutral-800 shadow-2xl">
+        
+        <button onclick="switchTab('presentation')" id="nav-presentation" class="nav-tab has-tooltip p-4 rounded-xl bg-white text-black font-extrabold transition-all shadow-lg flex items-center justify-center">
+            <i class="fa-solid fa-play text-xl"></i>
+            <span class="tooltip px-4 py-2 rounded-lg bg-white text-black text-sm font-bold shadow-xl border border-neutral-300">
+                Presentation Mode
+            </span>
+        </button>
+
+        <button onclick="switchTab('lab')" id="nav-lab" class="nav-tab has-tooltip p-4 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-900 transition-all flex items-center justify-center">
+            <i class="fa-solid fa-flask text-xl"></i>
+            <span class="tooltip px-4 py-2 rounded-lg bg-neutral-900 text-white text-sm font-bold shadow-xl border border-neutral-700">
+                Interactive Trait Lab
+            </span>
+        </button>
+
+        <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-tab has-tooltip p-4 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-900 transition-all flex items-center justify-center">
+            <i class="fa-solid fa-gamepad text-xl"></i>
+            <span class="tooltip px-4 py-2 rounded-lg bg-neutral-900 text-white text-sm font-bold shadow-xl border border-neutral-700">
+                Student Quiz Challenge
+            </span>
+        </button>
+    </aside>
+
+    <!-- ========================================================================= -->
+    <!-- FLOATING FULLSCREEN BUTTON -->
+    <!-- ========================================================================= -->
+    <div class="fixed right-8 bottom-8 z-50">
+        <button onclick="toggleFullscreen()" class="p-5 rounded-2xl bg-white text-black hover:bg-neutral-200 font-extrabold shadow-2xl transition-transform hover:scale-110 flex items-center justify-center border border-white" title="Toggle Fullscreen Presentation">
+            <i class="fa-solid fa-expand text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="py-8 px-6 md:pl-28 md:pr-12 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+
+        <!-- ========================================================================= -->
+        <!-- TAB 1: PRESENTATION SLIDES MODE -->
+        <!-- ========================================================================= -->
+        <section id="tab-presentation" class="tab-content transition-all duration-500">
+            
+            <!-- Slide Navigation Control Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-neutral-950 p-5 rounded-2xl border border-neutral-800">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-extrabold uppercase tracking-wider text-black bg-white px-4 py-1.5 rounded-full">
+                        Slide <span id="current-slide-num">1</span> / 7
+                    </span>
+                    <h2 id="slide-title-indicator" class="text-lg md:text-xl font-black text-white tracking-wide">4. Emotional Intelligence & Self-Awareness</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="prevSlide()" class="px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-sm transition border border-neutral-700 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button onclick="nextSlide()" class="px-6 py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-sm transition flex items-center gap-2 shadow-lg shadow-white/10">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide View Container -->
+            <div class="relative w-full min-h-[640px] rounded-3xl overflow-hidden mono-glass border border-neutral-800 p-8 md:p-12 flex flex-col justify-between shadow-2xl">
+                
+                <!-- SLIDE 0: What is Emotional Intelligence (EQ)? -->
+                <div class="slide-item space-y-8" id="slide-0">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-white uppercase bg-neutral-900 border border-neutral-700 px-5 py-2 rounded-full">
+                                <i class="fa-solid fa-heart"></i> Topic 04 & 05
+                            </span>
+                            <h1 class="text-5xl md:text-6xl font-black text-white leading-tight tracking-tight">
+                                Emotional Intelligence <br><span class="text-white underline decoration-neutral-500 underline-offset-8">& Self-Awareness</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed font-medium">
+                                Emotional Intelligence (EQ) is the ability to identify, understand, and manage your own emotions, as well as the emotions of the people around you.
+                            </p>
+                            <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-2">
+                                <h4 class="font-black text-white text-lg"><i class="fa-solid fa-brain mr-2"></i> Why EQ Matters More Than IQ</h4>
+                                <p class="text-base text-neutral-300">High EQ helps you stay calm under exam pressure, resolve team conflicts, and build positive relationships throughout life.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3D Canvas Box -->
+                        <div class="relative w-full h-[420px] rounded-3xl overflow-hidden bg-black border border-neutral-800 flex items-center justify-center shadow-inner group">
+                            <canvas id="three-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                            <div class="absolute bottom-4 left-4 right-4 bg-neutral-950/90 backdrop-blur px-5 py-2.5 rounded-xl border border-neutral-800 text-xs text-neutral-400 flex items-center justify-between">
+                                <span><i class="fa-solid fa-atom text-white mr-2"></i> 3D EQ Harmony Core</span>
+                                <span class="text-white font-bold">Drag to rotate 3D node</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 1: The 3 Stages of EQ -->
+                <div class="slide-item hidden space-y-8" id="slide-1">
+                    <div class="space-y-4 text-center max-w-3xl mx-auto">
+                        <span class="text-xs font-black uppercase tracking-widest text-black bg-white px-5 py-1.5 rounded-full">
+                            Framework
+                        </span>
+                        <h2 class="text-4xl md:text-5xl font-black text-white">The 3 Stages of Emotional Intelligence</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-3xl mono-card space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-black flex items-center justify-center text-2xl font-black">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <span class="text-xs text-neutral-500 font-bold uppercase block">Stage 1</span>
+                            <h3 class="text-2xl font-black text-white">1. Emotional Awareness</h3>
+                            <p class="text-sm text-neutral-300">Merely recognizing and accurately identifying what you are feeling (e.g., "I am feeling anxious about Q4").</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl mono-card space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-black flex items-center justify-center text-2xl font-black">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span class="text-xs text-neutral-500 font-bold uppercase block">Stage 2</span>
+                            <h3 class="text-2xl font-black text-white">2. Harnessing Emotions</h3>
+                            <p class="text-sm text-neutral-300">Using those feelings to focus on tasks or solve problems rather than letting them paralyze you.</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl mono-card space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-black flex items-center justify-center text-2xl font-black">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <span class="text-xs text-neutral-500 font-bold uppercase block">Stage 3</span>
+                            <h3 class="text-2xl font-black text-white">3. Managing Emotions</h3>
+                            <p class="text-sm text-neutral-300">Regulating your feelings so you don't lose control or make destructive hasty decisions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: How to Manage EQ -->
+                <div class="slide-item hidden space-y-8" id="slide-2">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-black uppercase bg-white px-5 py-1.5 rounded-full">
+                                Action Plan
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">
+                                How to Manage <br><span class="text-white underline decoration-neutral-500 underline-offset-8">Your Emotions</span>
+                            </h2>
+                            <p class="text-xl text-neutral-300 leading-relaxed font-medium">
+                                Master your emotional reactions using three proven daily habits:
+                            </p>
+
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-2xl bg-neutral-950 border-l-4 border-white flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-xl shrink-0">1</span>
+                                    <div>
+                                        <h4 class="font-black text-white text-lg">Observe Self-Behavior</h4>
+                                        <p class="text-sm text-neutral-400">Notice where you act poorly, snap at others, or react impulsively.</p>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-neutral-950 border-l-4 border-white flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-xl shrink-0">2</span>
+                                    <div>
+                                        <h4 class="font-black text-white text-lg">Never Hasty While Angry</h4>
+                                        <p class="text-sm text-neutral-400">Always pause and rationalize the pros and cons before making decisions in high emotion.</p>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-neutral-950 border-l-4 border-white flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-xl shrink-0">3</span>
+                                    <div>
+                                        <h4 class="font-black text-white text-lg">Yoga & Meditation</h4>
+                                        <p class="text-sm text-neutral-400">Practice daily calming exercises to maintain emotional stability under stress.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Visual -->
+                        <div class="p-8 rounded-3xl bg-neutral-950 border border-neutral-800 space-y-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-3xl font-black mx-auto shadow-xl">
+                                <i class="fa-solid fa-scale-unbalanced"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-white">The Emotional Rule</h3>
+                            <blockquote class="text-base text-neutral-300 italic border-l-2 border-white pl-4 text-left">
+                                "Never make a permanent decision based on a temporary emotion."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: Topic 5 - Knowing Yourself -->
+                <div class="slide-item hidden space-y-8" id="slide-3">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-white uppercase bg-neutral-900 border border-neutral-700 px-5 py-2 rounded-full">
+                                <i class="fa-solid fa-user-gear"></i> Topic 05
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">
+                                Knowing Yourself: <br><span class="text-white underline decoration-neutral-500 underline-offset-8">Strengths vs. Weaknesses</span>
+                            </h2>
+                            <p class="text-xl text-neutral-300 leading-relaxed font-medium">
+                                True self-awareness starts with knowing what you are good at (Strengths) and where you fail (Weaknesses).
+                            </p>
+                            <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-2">
+                                <h4 class="font-black text-white text-lg"><i class="fa-solid fa-bullseye mr-2"></i> The Self-Awareness Foundation</h4>
+                                <p class="text-base text-neutral-300">Understanding your profile allows you to double down on natural strengths while converting weaknesses into improvement areas!</p>
+                            </div>
+                        </div>
+
+                        <!-- Strengths vs Weaknesses Comparison Box -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-6 rounded-3xl mono-card border-white space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-white text-black flex items-center justify-center font-black text-xl">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-white">Strengths</h3>
+                                <p class="text-xs text-neutral-300">What you always succeed at & receive praise for from others.</p>
+                            </div>
+
+                            <div class="p-6 rounded-3xl mono-card space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-neutral-800 text-white flex items-center justify-center font-black text-xl">
+                                    <i class="fa-solid fa-wrench"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-neutral-300">Weaknesses</h3>
+                                <p class="text-xs text-neutral-400">Where you consistently struggle. Treat them as "Areas of Improvement".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Finding Your Strengths -->
+                <div class="slide-item hidden space-y-8" id="slide-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-black uppercase bg-white px-5 py-1.5 rounded-full">
+                                Discovery
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">
+                                How to Find Your <br><span class="text-white underline decoration-neutral-500 underline-offset-8">Strengths</span>
+                            </h2>
+                            <p class="text-xl text-neutral-300 leading-relaxed font-medium">
+                                Uncovering your natural advantages requires two key observations:
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="p-5 rounded-2xl bg-neutral-950 border border-white space-y-2">
+                                    <h4 class="font-black text-white text-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-trophy text-white"></i> 1. Tasks You Always Succeed At
+                                    </h4>
+                                    <p class="text-sm text-neutral-300">Activities where you naturally excel, finish quickly, or solve with minimal stress.</p>
+                                </div>
+                                <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-2">
+                                    <h4 class="font-black text-white text-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-comments text-white"></i> 2. What Others Praise You For
+                                    </h4>
+                                    <p class="text-sm text-neutral-300">Pay attention to compliments from teachers, parents, and friends regarding your skills.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Showcase -->
+                        <div class="mono-card rounded-3xl p-8 space-y-4 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center text-3xl font-black mx-auto shadow-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <h3 class="text-xl font-black text-white">Strength Signals</h3>
+                            <p class="text-xs text-neutral-300">Examples: Public speaking, quick math calculation, structured note-making, resolving group disagreements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Finding Your Weaknesses -->
+                <div class="slide-item hidden space-y-8" id="slide-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-black uppercase bg-white px-5 py-1.5 rounded-full">
+                                Growth Mindset
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">
+                                How to Find Your <br><span class="text-white underline decoration-neutral-500 underline-offset-8">Weaknesses</span>
+                            </h2>
+                            <p class="text-xl text-neutral-300 leading-relaxed font-medium">
+                                Weaknesses are not permanent failures — they are roadmap clues for growth!
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-2">
+                                    <h4 class="font-black text-white text-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-triangle-exclamation text-white"></i> 1. Consistent Struggles
+                                    </h4>
+                                    <p class="text-sm text-neutral-300">Look objectively at areas where you repeatedly fail or procrastinate (e.g., time management).</p>
+                                </div>
+                                <div class="p-5 rounded-2xl bg-neutral-950 border border-white space-y-2">
+                                    <h4 class="font-black text-white text-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-ear-listen text-white"></i> 2. Listen to Feedback
+                                    </h4>
+                                    <p class="text-sm text-neutral-300">Listen to negative feedback from others without taking offense, and treat it strictly as an <strong>"Area of Improvement"</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Growth Transformation Card -->
+                        <div class="mono-card rounded-3xl p-8 space-y-6 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center text-3xl font-black mx-auto shadow-xl">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-white">Re-Framing Weakness</h3>
+                            <p class="text-sm text-neutral-300">"Constructive feedback is free coaching. Filter out emotional hurt and keep the lesson!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: Summary Banner -->
+                <div class="slide-item hidden space-y-8" id="slide-6">
+                    <div class="space-y-4 text-center max-w-3xl mx-auto">
+                        <span class="text-xs font-black uppercase tracking-widest text-black bg-white px-5 py-1.5 rounded-full">
+                            Summary Framework
+                        </span>
+                        <h2 class="text-4xl md:text-5xl font-black text-white">EQ & Self-Awareness Mastery</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl mono-card space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-lg">1</div>
+                            <h4 class="font-black text-white text-base">3 EQ Stages</h4>
+                            <p class="text-xs text-neutral-300">Awareness → Harnessing → Managing emotions.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl mono-card space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-lg">2</div>
+                            <h4 class="font-black text-white text-base">Strengths</h4>
+                            <p class="text-xs text-neutral-300">Tasks you succeed at & receive praise for.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl mono-card space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-white text-black font-black flex items-center justify-center text-lg">3</div>
+                            <h4 class="font-black text-white text-base">Weaknesses</h4>
+                            <p class="text-xs text-neutral-300">Struggles & feedback treated as improvement areas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Asset Banner -->
+                    <div class="relative rounded-2xl overflow-hidden border border-neutral-800 h-44">
+                        <img src="minimal_eq_awareness.jpg" alt="EQ and Self Awareness Core" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 text-center">
+                            <p class="text-base text-white font-bold max-w-2xl">High Emotional Intelligence and accurate self-awareness unlock true academic success and lifelong personal growth!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Dots Indicator -->
+                <div class="flex items-center justify-center gap-3 pt-6 border-t border-neutral-800">
+                    <button onclick="goToSlide(0)" class="slide-dot w-4 h-4 rounded-full bg-white transition-all"></button>
+                    <button onclick="goToSlide(1)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                    <button onclick="goToSlide(2)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                    <button onclick="goToSlide(3)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                    <button onclick="goToSlide(4)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                    <button onclick="goToSlide(5)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                    <button onclick="goToSlide(6)" class="slide-dot w-4 h-4 rounded-full bg-neutral-800 transition-all"></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================================= -->
+        <!-- TAB 2: INTERACTIVE TRAIT LAB SIMULATORS (THEME TAILORED) -->
+        <!-- ========================================================================= -->
+        <section id="tab-lab" class="tab-content hidden space-y-8">
+            
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-neutral-950 p-5 rounded-2xl border border-neutral-800">
+                <div>
+                    <span class="text-xs font-black uppercase tracking-widest text-black bg-white px-3 py-1 rounded-full">
+                        Theme Simulator <span id="lab-card-num">1</span> / 4
+                    </span>
+                    <h2 id="lab-card-title-indicator" class="text-lg md:text-xl font-black text-white ml-3 inline-block">1. 3-Stage Emotion Reaction Chamber</h2>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <button onclick="prevLabCard()" class="px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-sm transition border border-neutral-700 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-left"></i> Prev Simulator
+                    </button>
+                    <button onclick="nextLabCard()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-sm transition flex items-center gap-2 shadow-lg">
+                        Next Simulator <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Single Card Container -->
+            <div class="max-w-4xl mx-auto min-h-[600px] flex items-center justify-center">
+                
+                <!-- SIMULATOR 1: 3-Stage Emotion Reaction Chamber -->
+                <div class="lab-card-item w-full mono-card rounded-3xl p-8 md:p-12 space-y-8 shadow-2xl" id="lab-card-0">
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-4">
+                        <span class="text-xs font-black text-white bg-neutral-900 px-4 py-1.5 rounded-md border border-neutral-700 uppercase tracking-widest">EQ Simulator #1</span>
+                        <i class="fa-solid fa-sliders text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black text-white">3-Stage Emotion Reaction Chamber</h3>
+                        <p class="text-base text-neutral-400 mt-2">Trigger Event: A classmate makes a sharp critique of your presentation. Process this emotion through 3 stages!</p>
+                    </div>
+
+                    <!-- Interactive Reaction Pipeline -->
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button id="eq-stage-btn-1" onclick="processEQStage(1)" class="p-5 rounded-2xl bg-white text-black border border-white text-left transition space-y-2 shadow-lg">
+                                <span class="text-xs font-black uppercase text-neutral-800 block">Stage 1</span>
+                                <h4 class="font-black text-sm text-black">Emotional Awareness</h4>
+                                <p class="text-xs text-neutral-800">Identify feeling: "I am feeling hurt & defensive."</p>
+                            </button>
+
+                            <button id="eq-stage-btn-2" onclick="processEQStage(2)" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left transition space-y-2 hover:border-white">
+                                <span class="text-xs font-bold uppercase text-neutral-500 block">Stage 2</span>
+                                <h4 class="font-extrabold text-sm text-white">Harnessing Emotion</h4>
+                                <p class="text-xs text-neutral-400">Channel energy into refining slide clarity.</p>
+                            </button>
+
+                            <button id="eq-stage-btn-3" onclick="processEQStage(3)" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left transition space-y-2 hover:border-white">
+                                <span class="text-xs font-bold uppercase text-neutral-500 block">Stage 3</span>
+                                <h4 class="font-extrabold text-sm text-white">Managing Response</h4>
+                                <p class="text-xs text-neutral-400">Regulate reaction: Thank them for feedback & stay calm.</p>
+                            </button>
+                        </div>
+
+                        <!-- Equilibrium Output -->
+                        <div class="p-6 rounded-2xl bg-black border border-neutral-800 text-center space-y-3">
+                            <div class="flex justify-between items-center text-xs font-bold text-neutral-400">
+                                <span>Emotional Equilibrium Status:</span>
+                                <span id="eq-status-txt" class="text-white font-extrabold">Stage 1 Active (Awareness)</span>
+                            </div>
+                            <div class="w-full bg-neutral-900 h-3 rounded-full overflow-hidden border border-neutral-800">
+                                <div id="eq-progress-bar" class="bg-white h-full w-1/3 transition-all duration-500"></div>
+                            </div>
+                            <p id="eq-stage-msg" class="text-xs font-semibold text-neutral-300">Click Stage 2 to harness this emotion into problem-solving!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULATOR 2: Hasty Anger vs Rational Decision Matrix -->
+                <div class="lab-card-item hidden w-full mono-card rounded-3xl p-8 md:p-12 space-y-8 shadow-2xl" id="lab-card-1">
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-4">
+                        <span class="text-xs font-black text-white bg-neutral-900 px-4 py-1.5 rounded-md border border-neutral-700 uppercase tracking-widest">EQ Simulator #2</span>
+                        <i class="fa-solid fa-scale-unbalanced text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black text-white">Hasty Anger vs. Rational Pros/Cons</h3>
+                        <p class="text-base text-neutral-400 mt-2">Situation: You got a lower grade than expected on a surprise quiz. Choose your decision pathway!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button onclick="triggerRationalChoice(false)" class="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 hover:border-neutral-600 text-left transition space-y-3 group">
+                            <span class="text-xs font-black text-neutral-500 uppercase tracking-wider block">Pathway A (Hasty Emotional)</span>
+                            <h4 class="font-extrabold text-sm text-neutral-300">React Immediately while Angry</h4>
+                            <p class="text-xs text-neutral-400">Arguing with the teacher in class, crumpling the quiz paper, & feeling bitter.</p>
+                        </button>
+
+                        <button onclick="triggerRationalChoice(true)" class="p-6 rounded-2xl bg-white text-black text-left hover:bg-neutral-200 transition space-y-3 shadow-xl group">
+                            <span class="text-xs font-black text-neutral-700 uppercase tracking-wider block">Pathway B (Rationalize Pros/Cons)</span>
+                            <h4 class="font-black text-sm">Pause & Rationalize Pros/Cons</h4>
+                            <p class="text-xs font-bold text-neutral-900">List Pros (Teacher explains errors, grade improves) vs Cons (Zero). Speak after class calmly.</p>
+                        </button>
+                    </div>
+
+                    <div id="rational-feedback-box" class="hidden p-5 rounded-2xl border text-sm font-semibold transition-all text-center"></div>
+                </div>
+
+                <!-- SIMULATOR 3: Strengths & Praise Collector Canvas -->
+                <div class="lab-card-item hidden w-full mono-card rounded-3xl p-8 md:p-12 space-y-8 shadow-2xl" id="lab-card-2">
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-4">
+                        <span class="text-xs font-black text-white bg-neutral-900 px-4 py-1.5 rounded-md border border-neutral-700 uppercase tracking-widest">Self-Awareness #1</span>
+                        <i class="fa-solid fa-star text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black text-white">Strengths & Praise Collector Canvas</h3>
+                        <p class="text-base text-neutral-400 mt-2">Discover your core strengths by collecting tasks you always succeed at and compliments you receive!</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button id="strength-btn-1" onclick="collectStrength(1, 'Public Speaking & Presentation')" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left hover:border-white transition space-y-1">
+                                <span class="text-xs font-bold text-neutral-500 uppercase">Praise Signal 1</span>
+                                <h4 class="font-extrabold text-sm text-white">"You explain concepts so clearly!"</h4>
+                            </button>
+
+                            <button id="strength-btn-2" onclick="collectStrength(2, 'Logical Problem Solving')" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left hover:border-white transition space-y-1">
+                                <span class="text-xs font-bold text-neutral-500 uppercase">Praise Signal 2</span>
+                                <h4 class="font-extrabold text-sm text-white">"You solve Math problems faster than anyone."</h4>
+                            </button>
+
+                            <button id="strength-btn-3" onclick="collectStrength(3, 'Structured Note-Taking')" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left hover:border-white transition space-y-1">
+                                <span class="text-xs font-bold text-neutral-500 uppercase">Praise Signal 3</span>
+                                <h4 class="font-extrabold text-sm text-white">"Your study summaries are so organized."</h4>
+                            </button>
+
+                            <button id="strength-btn-4" onclick="collectStrength(4, 'Team Conflict Resolution')" class="p-5 rounded-2xl bg-black border border-neutral-800 text-left hover:border-white transition space-y-1">
+                                <span class="text-xs font-bold text-neutral-500 uppercase">Praise Signal 4</span>
+                                <h4 class="font-extrabold text-sm text-white">"You keep everyone calm in group tasks."</h4>
+                            </button>
+                        </div>
+
+                        <!-- Profile Output Box -->
+                        <div class="p-6 rounded-2xl bg-black border border-neutral-800 space-y-3">
+                            <div class="flex justify-between items-center text-xs font-bold text-neutral-400">
+                                <span>Personal Superpower Profile:</span>
+                                <span id="strength-count-txt" class="text-white font-extrabold">0 / 4 Strengths Collected</span>
+                            </div>
+                            <div id="strength-profile-list" class="flex flex-wrap gap-2 text-xs font-semibold text-neutral-400 min-h-[50px] items-center justify-center text-center">
+                                Click the signals above to assemble your Strengths Profile!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULATOR 4: Negative Feedback -> Improvement Transformer -->
+                <div class="lab-card-item hidden w-full mono-card rounded-3xl p-8 md:p-12 space-y-8 shadow-2xl" id="lab-card-3">
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-4">
+                        <span class="text-xs font-black text-white bg-neutral-900 px-4 py-1.5 rounded-md border border-neutral-700 uppercase tracking-widest">Self-Awareness #2</span>
+                        <i class="fa-solid fa-wand-magic-sparkles text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black text-white">Negative Feedback → Improvement Transformer</h3>
+                        <p class="text-base text-neutral-400 mt-2">Filter out emotional hurt from negative feedback and transform it into a clear action plan for growth!</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-black border border-neutral-800 space-y-3">
+                            <span class="text-xs font-extrabold uppercase text-neutral-500">Raw Negative Feedback Received</span>
+                            <h4 id="raw-feedback-txt" class="text-lg font-black text-white">
+                                "Your presentation slides were cluttered and you spoke too fast."
+                            </h4>
+                        </div>
+
+                        <div id="transformed-output-box" class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 text-center text-sm font-semibold text-neutral-300">
+                            Click below to filter emotions & extract the "Area of Improvement"!
+                        </div>
+
+                        <button onclick="transformFeedback()" class="w-full py-4 rounded-2xl bg-white hover:bg-neutral-200 text-black font-black text-base transition shadow-xl">
+                            <i class="fa-solid fa-recycle mr-2"></i> Transform Feedback into Area of Improvement
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================================================= -->
+        <!-- TAB 3: STUDENT QUIZ CHALLENGE -->
+        <!-- ========================================================================= -->
+        <section id="tab-quiz" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-black bg-white px-4 py-1.5 rounded-full">
+                    Live Classroom Challenge
+                </span>
+                <h2 class="text-4xl font-black text-white">EQ & Self-Awareness Quiz</h2>
+                <p class="text-base text-neutral-400">Test student understanding of emotional intelligence stages, rational decisions, strengths, and weaknesses!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto mono-glass rounded-3xl p-8 md:p-12 border border-neutral-800 space-y-8 shadow-2xl">
+                <!-- Quiz Progress Bar -->
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm font-bold text-neutral-400">
+                        <span>Question <span id="quiz-q-num">1</span> of 5</span>
+                        <span>Score: <span id="quiz-score" class="text-white text-lg font-black">0</span> Points</span>
+                    </div>
+                    <div class="w-full bg-neutral-900 rounded-full h-3 overflow-hidden border border-neutral-800">
+                        <div id="quiz-progress" class="bg-white h-full w-1/5 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Question Box -->
+                <div id="quiz-box" class="space-y-8">
+                    <h3 id="quiz-question-text" class="text-2xl md:text-3xl font-black text-white leading-relaxed">
+                        Loading Question...
+                    </h3>
+                    <div id="quiz-options-container" class="grid grid-cols-1 gap-4">
+                        <!-- Options will render dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quiz Feedback Message -->
+                <div id="quiz-feedback" class="hidden p-5 rounded-2xl border text-base font-semibold transition-all"></div>
+
+                <!-- Next Question Button -->
+                <div class="flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-8 py-3.5 rounded-2xl bg-white hover:bg-neutral-200 text-black font-black text-base transition shadow-xl">
+                        Next Question <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-neutral-900 bg-black py-6 text-center text-xs text-neutral-500">
+        <p>Emotional Intelligence & Self-Awareness Teaching Suite • Class 10 Self-Management</p>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ========================================================================= -->
+    <script>
+        // Tab Switcher Logic
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('bg-white', 'text-black', 'font-extrabold');
+                el.classList.add('text-neutral-400');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.add('bg-white', 'text-black', 'font-extrabold');
+            activeNav.classList.remove('text-neutral-400');
+
+            if(tabName === 'lab') {
+                updateLabCardUI();
+            }
+        }
+
+        // Slide Presentation Navigation Logic
+        let currentSlide = 0;
+        const totalSlides = 7;
+        const slideTitles = [
+            "4. Emotional Intelligence (EQ)",
+            "The 3 Stages of EQ",
+            "How to Manage Your Emotions",
+            "5. Knowing Yourself: Strengths vs. Weaknesses",
+            "How to Find Your Strengths",
+            "How to Find & Re-frame Weaknesses",
+            "Summary & Growth Framework"
+        ];
+
+        function updateSlideUI() {
+            for (let i = 0; i < totalSlides; i++) {
+                const slideEl = document.getElementById(`slide-${i}`);
+                if (slideEl) {
+                    if (i === currentSlide) {
+                        slideEl.classList.remove('hidden');
+                        gsap.fromTo(slideEl, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+                    } else {
+                        slideEl.classList.add('hidden');
+                    }
+                }
+            }
+
+            document.getElementById('current-slide-num').innerText = currentSlide + 1;
+            document.getElementById('slide-title-indicator').innerText = slideTitles[currentSlide];
+
+            document.querySelectorAll('.slide-dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-neutral-800', 'w-4');
+                    dot.classList.add('bg-white', 'w-10');
+                } else {
+                    dot.classList.remove('bg-white', 'w-10');
+                    dot.classList.add('bg-neutral-800', 'w-4');
+                }
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlideUI();
+            } else {
+                currentSlide = 0;
+                updateSlideUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideUI();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlideUI();
+        }
+
+        // Keyboard navigation for slides
+        window.addEventListener('keydown', (e) => {
+            const presentationTab = document.getElementById('tab-presentation');
+            if (presentationTab && !presentationTab.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            }
+        });
+
+        // Interactive Lab Carousel Logic
+        let currentLabCard = 0;
+        const totalLabCards = 4;
+        const labTitles = [
+            "3-Stage Emotion Reaction Chamber",
+            "Hasty Anger vs. Rational Pros/Cons",
+            "Strengths & Praise Collector Canvas",
+            "Negative Feedback → Improvement Transformer"
+        ];
+
+        function updateLabCardUI() {
+            for (let i = 0; i < totalLabCards; i++) {
+                const cardEl = document.getElementById(`lab-card-${i}`);
+                if (i === currentLabCard) {
+                    cardEl.classList.remove('hidden');
+                    gsap.fromTo(cardEl, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 });
+                } else {
+                    cardEl.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('lab-card-num').innerText = currentLabCard + 1;
+            document.getElementById('lab-card-title-indicator').innerText = labTitles[currentLabCard];
+        }
+
+        function nextLabCard() {
+            if (currentLabCard < totalLabCards - 1) {
+                currentLabCard++;
+                updateLabCardUI();
+            } else {
+                currentLabCard = 0;
+                updateLabCardUI();
+            }
+        }
+
+        function prevLabCard() {
+            if (currentLabCard > 0) {
+                currentLabCard--;
+                updateLabCardUI();
+            }
+        }
+
+        // =========================================================================
+        // SIMULATOR 1: 3-Stage Emotion Reaction Chamber Logic
+        // =========================================================================
+        function processEQStage(stageNum) {
+            const btn1 = document.getElementById('eq-stage-btn-1');
+            const btn2 = document.getElementById('eq-stage-btn-2');
+            const btn3 = document.getElementById('eq-stage-btn-3');
+            const statusTxt = document.getElementById('eq-status-txt');
+            const bar = document.getElementById('eq-progress-bar');
+            const msg = document.getElementById('eq-stage-msg');
+
+            btn1.className = "p-5 rounded-2xl bg-black border border-neutral-800 text-left transition space-y-2 hover:border-white";
+            btn2.className = "p-5 rounded-2xl bg-black border border-neutral-800 text-left transition space-y-2 hover:border-white";
+            btn3.className = "p-5 rounded-2xl bg-black border border-neutral-800 text-left transition space-y-2 hover:border-white";
+
+            if (stageNum === 1) {
+                btn1.className = "p-5 rounded-2xl bg-white text-black border border-white text-left transition space-y-2 shadow-lg";
+                statusTxt.innerText = "Stage 1: Emotional Awareness (Recognized)";
+                bar.style.width = "33%";
+                msg.innerText = "Recognized hurt/defensiveness! Click Stage 2 to harness this energy.";
+            } else if (stageNum === 2) {
+                btn2.className = "p-5 rounded-2xl bg-white text-black border border-white text-left transition space-y-2 shadow-lg";
+                statusTxt.innerText = "Stage 2: Harnessing Emotion (Channeled)";
+                bar.style.width = "66%";
+                msg.innerText = "Channeled energy into fixing slides! Click Stage 3 to manage your outward response.";
+            } else if (stageNum === 3) {
+                btn3.className = "p-5 rounded-2xl bg-white text-black border border-white text-left transition space-y-2 shadow-lg";
+                statusTxt.innerText = "Stage 3: Managing Response (Mastered)";
+                bar.style.width = "100%";
+                msg.innerText = "Perfect EQ! Regulated reaction, remained calm, and built positive relationships.";
+                confetti({ particleCount: 70, spread: 60 });
+            }
+        }
+
+        // =========================================================================
+        // SIMULATOR 2: Rational Choice Logic
+        // =========================================================================
+        function triggerRationalChoice(isRational) {
+            const box = document.getElementById('rational-feedback-box');
+            box.classList.remove('hidden');
+
+            if (isRational) {
+                box.className = "p-5 rounded-2xl bg-white text-black border border-white text-center font-black text-sm shadow-xl";
+                box.innerHTML = `<i class="fa-solid fa-scale-balanced text-xl mr-2"></i> Rational Decision Mastered! You paused anger, evaluated pros/cons, & protected your grade.`;
+                confetti({ particleCount: 60, spread: 50 });
+            } else {
+                box.className = "p-5 rounded-2xl bg-neutral-950 text-neutral-300 border border-neutral-800 text-center font-semibold text-sm";
+                box.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-xl text-neutral-500 mr-2"></i> Hasty Anger Decision! Impulsive actions lead to lost respect and zero problem-solving.`;
+            }
+        }
+
+        // =========================================================================
+        // SIMULATOR 3: Strengths Collector Logic
+        // =========================================================================
+        const collectedStrengths = new Set();
+        function collectStrength(id, strengthTitle) {
+            if (collectedStrengths.has(id)) return;
+            collectedStrengths.add(id);
+
+            const btn = document.getElementById(`strength-btn-${id}`);
+            btn.className = "p-5 rounded-2xl bg-white text-black border border-white text-left shadow-lg transition space-y-1";
+            btn.querySelector('h4').className = "font-black text-sm text-black";
+
+            const countTxt = document.getElementById('strength-count-txt');
+            const profileList = document.getElementById('strength-profile-list');
+
+            if (collectedStrengths.size === 1) {
+                profileList.innerHTML = '';
+            }
+
+            const badge = document.createElement('span');
+            badge.className = "px-3 py-1.5 rounded-xl bg-white text-black font-black text-xs border border-white shadow-sm flex items-center gap-1";
+            badge.innerHTML = `<i class="fa-solid fa-star"></i> ${strengthTitle}`;
+            profileList.appendChild(badge);
+
+            countTxt.innerText = `${collectedStrengths.size} / 4 Strengths Collected`;
+            if (collectedStrengths.size === 4) {
+                confetti({ particleCount: 80, spread: 70 });
+            }
+        }
+
+        // =========================================================================
+        // SIMULATOR 4: Feedback Transformer Logic
+        // =========================================================================
+        function transformFeedback() {
+            const outputBox = document.getElementById('transformed-output-box');
+            outputBox.className = "p-6 rounded-2xl bg-white text-black border border-white text-left space-y-2 shadow-2xl";
+            outputBox.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-black text-neutral-800 uppercase">
+                    <span><i class="fa-solid fa-seedling mr-1"></i> Transformed into Area of Improvement</span>
+                    <span>Golden Nugget</span>
+                </div>
+                <h4 class="font-black text-base text-black">Action Plan:</h4>
+                <p class="text-xs font-bold text-neutral-800">1) Limit slides to 3 clean bullet points.<br>2) Practice speech pacing at 120 words per minute.</p>
+            `;
+            confetti({ particleCount: 60, spread: 60 });
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // THREE.JS 3D Core
+        let scene, camera, renderer, coreGroup;
+
+        function initThreeJS() {
+            const container = document.getElementById('three-canvas').parentElement;
+            const canvas = document.getElementById('three-canvas');
+            if (!canvas || !container) return;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 4.5;
+
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            coreGroup = new THREE.Group();
+
+            const outerGeo = new THREE.DodecahedronGeometry(1.2, 1);
+            const outerMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true });
+            const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+            coreGroup.add(outerMesh);
+
+            const innerGeo = new THREE.SphereGeometry(0.7, 16, 16);
+            const innerMat = new THREE.MeshBasicMaterial({ color: 0x999999, wireframe: true });
+            const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+            coreGroup.add(innerMesh);
+
+            scene.add(coreGroup);
+
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            function getPos(e) {
+                if (e.touches && e.touches.length > 0) {
+                    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+                return { x: e.offsetX || e.clientX, y: e.offsetY || e.clientY };
+            }
+
+            canvas.addEventListener('mousedown', (e) => { isDragging = true; previousMousePosition = getPos(e); });
+            canvas.addEventListener('touchstart', (e) => { isDragging = true; previousMousePosition = getPos(e); }, { passive: true });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const currentPos = getPos(e);
+                    const deltaMove = { x: currentPos.x - previousMousePosition.x, y: currentPos.y - previousMousePosition.y };
+                    coreGroup.rotation.y += deltaMove.x * 0.01;
+                    coreGroup.rotation.x += deltaMove.y * 0.01;
+                    previousMousePosition = currentPos;
+                }
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    const currentPos = getPos(e);
+                    const deltaMove = { x: currentPos.x - previousMousePosition.x, y: currentPos.y - previousMousePosition.y };
+                    coreGroup.rotation.y += deltaMove.x * 0.01;
+                    coreGroup.rotation.x += deltaMove.y * 0.01;
+                    previousMousePosition = currentPos;
+                }
+            }, { passive: true });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('touchend', () => { isDragging = false; });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (!isDragging) {
+                    coreGroup.rotation.y += 0.005;
+                    coreGroup.rotation.x += 0.003;
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        // Quiz Data
+        const quizData = [
+            {
+                q: "1. What is Emotional Intelligence (EQ)?",
+                options: [
+                    "The ability to identify, understand, and manage your emotions and the emotions of people around you",
+                    "Memorizing textbook facts quickly",
+                    "Ignoring feelings and suppressing all emotional reactions",
+                    "Comparing your test scores with classmates"
+                ],
+                correct: 0,
+                explanation: "EQ is the ability to recognize, comprehend, and regulate your emotions and respond empathetically to others."
+            },
+            {
+                q: "2. What are the 3 stages of Emotional Intelligence?",
+                options: [
+                    "Emotional Awareness, Harnessing Emotions, and Managing Emotions",
+                    "Crying, Yelling, and Ignoring",
+                    "Studying, Testing, and Graduating",
+                    "Adversity, Belief, and Consequences"
+                ],
+                correct: 0,
+                explanation: "EQ unfolds in 3 stages: Recognizing feelings (Awareness) → Directing energy (Harnessing) → Regulating behavior (Managing)."
+            },
+            {
+                q: "3. What should you NEVER do when feeling angry or emotional?",
+                options: [
+                    "Make hasty decisions without rationalizing pros and cons first",
+                    "Take 3 deep breaths",
+                    "Observe your own behavior",
+                    "Practice yoga or meditation"
+                ],
+                correct: 0,
+                explanation: "Never make hasty decisions while angry. Always pause to evaluate the pros and cons first."
+            },
+            {
+                q: "4. How can you identify your personal Strengths?",
+                options: [
+                    "Think about tasks you always succeed at and pay attention to praise from others",
+                    "Wait for someone to tell you that you have zero talent",
+                    "Avoid taking on any new responsibilities",
+                    "Focus only on negative feedback"
+                ],
+                correct: 0,
+                explanation: "Strengths are discovered by observing activities where you consistently succeed and noting genuine compliments from others."
+            },
+            {
+                q: "5. How should you treat negative feedback from teachers or peers?",
+                options: [
+                    "Treat it as an 'Area of Improvement' without taking personal offense",
+                    "Get furious and argue immediately",
+                    "Ignore it completely and make the same mistake next time",
+                    "Give up on studying that subject"
+                ],
+                correct: 0,
+                explanation: "Constructive negative feedback is a valuable clue that points directly to your next area of improvement."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let score = 0;
+
+        function loadQuizQuestion() {
+            const currentQ = quizData[currentQuizIndex];
+            document.getElementById('quiz-q-num').innerText = currentQuizIndex + 1;
+            document.getElementById('quiz-question-text').innerText = currentQ.q;
+            document.getElementById('quiz-progress').style.width = `${((currentQuizIndex + 1) / quizData.length) * 100}%`;
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+            
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            currentQ.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "p-5 rounded-2xl bg-black hover:bg-neutral-900 border border-neutral-800 text-left text-base text-neutral-200 transition-all flex items-center gap-4 group";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-neutral-800 text-white group-hover:bg-white group-hover:text-black flex items-center justify-center font-black text-sm shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span class="font-medium">${opt}</span>
+                `;
+                btn.onclick = () => selectQuizOption(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(idx) {
+            const currentQ = quizData[currentQuizIndex];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const optionsBtns = document.getElementById('quiz-options-container').children;
+
+            for (let btn of optionsBtns) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60', 'cursor-not-allowed');
+            }
+
+            if (idx === currentQ.correct) {
+                score += 20;
+                document.getElementById('quiz-score').innerText = score;
+                optionsBtns[idx].className = "p-5 rounded-2xl bg-white border-2 border-white text-left text-base text-black font-black transition-all flex items-center gap-4";
+                feedbackBox.className = "p-5 rounded-2xl border border-white bg-black text-white text-sm font-bold flex items-center gap-3";
+                feedbackBox.innerHTML = `<i class="fa-solid fa-circle-check text-xl text-white"></i> Correct! ${currentQ.explanation}`;
+                confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } });
+            } else {
+                optionsBtns[idx].className = "p-5 rounded-2xl bg-neutral-900 border-2 border-neutral-700 text-left text-base text-neutral-400 font-semibold transition-all flex items-center gap-4";
+                optionsBtns[currentQ.correct].className = "p-5 rounded-2xl bg-white border-2 border-white text-left text-base text-black font-black transition-all flex items-center gap-4";
+                feedbackBox.className = "p-5 rounded-2xl border border-neutral-800 bg-neutral-950 text-neutral-300 text-sm font-semibold flex items-center gap-3";
+                feedbackBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-xl text-neutral-400"></i> Incorrect. ${currentQ.explanation}`;
+            }
+
+            feedbackBox.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion();
+            } else {
+                const box = document.getElementById('quiz-box');
+                box.innerHTML = `
+                    <div class="text-center py-10 space-y-5">
+                        <div class="w-24 h-24 rounded-full bg-white text-black text-5xl flex items-center justify-center mx-auto border border-white">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="text-3xl font-black text-white">EQ & Self-Awareness Quiz Completed!</h3>
+                        <p class="text-lg text-neutral-300">Final Score: <strong class="text-white text-2xl">${score} / 100</strong></p>
+                        <button onclick="restartQuiz()" class="px-8 py-3.5 rounded-2xl bg-white hover:bg-neutral-200 text-black font-black text-sm transition shadow-xl">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Play Quiz Again
+                        </button>
+                    </div>
+                `;
+                document.getElementById('quiz-feedback').classList.add('hidden');
+                document.getElementById('quiz-next-btn').classList.add('hidden');
+                confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            document.getElementById('quiz-score').innerText = score;
+            const box = document.getElementById('quiz-box');
+            box.innerHTML = `
+                <h3 id="quiz-question-text" class="text-2xl md:text-3xl font-black text-white leading-relaxed">
+                    Loading Question...
+                </h3>
+                <div id="quiz-options-container" class="grid grid-cols-1 gap-4">
+                </div>
+            `;
+            loadQuizQuestion();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            loadQuizQuestion();
+            updateSlideUI();
+        });
+    </script>
+</body>
+</html>
